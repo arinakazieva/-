@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Боевые квадраты</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Экран выбора оружия -->
+    <div id="weaponSelection" class="weapon-selection">
+        <div class="selection-container">
+            <h1>ВЫБОР ОРУЖИЯ</h1>
+            
+            <div class="players-selection">
+                <!-- Выбор для красного игрока -->
+                <div class="player-selection red-selection">
+                    <h2>КРАСНЫЙ ИГРОК</h2>
+                    <p>Управление: W A S D</p>
+                    <p>Атака: F</p>
+                    
+                    <div class="weapons">
+                        <div class="weapon-option" data-player="red" data-weapon="scorpion">
+                            <div class="weapon-icon">🦂</div>
+                            <h3>СКОРПИОН</h3>
+                            <ul>
+                                <li>Снаряд: 5 урона</li>
+                                <li>Перезарядка: 1 сек</li>
+                                <li>Дальность: высокая</li>
+                                <li>Прямой выстрел</li>
+                            </ul>
+                        </div>
+                        <div class="weapon-option" data-player="red" data-weapon="tesla">
+                            <div class="weapon-icon">⚡</div>
+                            <h3>ТЕСЛА</h3>
+                            <ul>
+                                <li>Шарики-проводники</li>
+                                <li>Удар током: 3 урона</li>
+                                <li>Перезарядка: 0.5 сек</li>
+                                <li>Дальность: 300px + шарики</li>
+                                <li>Цепная передача заряда</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="selected-weapon">
+                        <strong>Выбрано:</strong> <span id="redSelected">Нет выбора</span>
+                    </div>
+                </div>
+                
+                <!-- Выбор для синего игрока -->
+                <div class="player-selection blue-selection">
+                    <h2>СИНИЙ ИГРОК</h2>
+                    <p>Управление: Стрелки</p>
+                    <p>Атака: Пробел</p>
+                    
+                    <div class="weapons">
+                        <div class="weapon-option" data-player="blue" data-weapon="scorpion">
+                            <div class="weapon-icon">🦂</div>
+                            <h3>СКОРПИОН</h3>
+                            <ul>
+                                <li>Снаряд: 5 урона</li>
+                                <li>Перезарядка: 1 сек</li>
+                                <li>Дальность: высокая</li>
+                                <li>Прямой выстрел</li>
+                            </ul>
+                        </div>
+                        <div class="weapon-option" data-player="blue" data-weapon="tesla">
+                            <div class="weapon-icon">⚡</div>
+                            <h3>ТЕСЛА</h3>
+                            <ul>
+                                <li>Шарики-проводники</li>
+                                <li>Удар током: 3 урона</li>
+                                <li>Перезарядка: 0.5 сек</li>
+                                <li>Дальность: 300px + шарики</li>
+                                <li>Цепная передача заряда</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="selected-weapon">
+                        <strong>Выбрано:</strong> <span id="blueSelected">Нет выбора</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="start-game">
+                <button id="startButton" disabled>НАЧАТЬ БИТВУ</button>
+                <p class="hint">Оба игрока должны выбрать оружие</p>
+            </div>
+
+            <div class="weapon-hint">
+                <p><strong>Быстрый выбор:</strong> Красный - <kbd>1</kbd>/<kbd>2</kbd>, Синий - <kbd>Shift</kbd>+<kbd>1</kbd>/<kbd>2</kbd></p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Игровой интерфейс -->
+    <div id="gameInterface" class="game-interface" style="display: none;">
+        <!-- Игровое поле -->
+        <div class="game-area" id="gameArea">
+            <!-- Квадраты игроков будут добавлены через JS -->
+        </div>
+        
+        <!-- Панель информации -->
+        <div class="info-panel">
+            <div class="player-info red-info">
+                <div class="player-header">
+                    <div class="player-color red-color"></div>
+                    <h3>КРАСНЫЙ ИГРОК</h3>
+                </div>
+                <div class="weapon-display">
+                    Оружие: <span id="redWeaponDisplay">-</span>
+                </div>
+                <div class="health-bar">
+                    <div class="health-fill" id="redHealthBar" style="width: 100%;"></div>
+                </div>
+                <div class="health-text" id="redHealthText">15 / 15 HP</div>
+                <div class="cooldown" id="redCooldown">Готово</div>
+                <div class="tesla-info" id="redTeslaInfo" style="display: none;">
+                    Шариков: <span id="redBallsCount">0</span>
+                </div>
+            </div>
+            
+            <div class="vs">VS</div>
+            
+            <div class="player-info blue-info">
+                <div class="player-header">
+                    <div class="player-color blue-color"></div>
+                    <h3>СИНИЙ ИГРОК</h3>
+                </div>
+                <div class="weapon-display">
+                    Оружие: <span id="blueWeaponDisplay">-</span>
+                </div>
+                <div class="health-bar">
+                    <div class="health-fill" id="blueHealthBar" style="width: 100%;"></div>
+                </div>
+                <div class="health-text" id="blueHealthText">15 / 15 HP</div>
+                <div class="cooldown" id="blueCooldown">Готово</div>
+                <div class="tesla-info" id="blueTeslaInfo" style="display: none;">
+                    Шариков: <span id="blueBallsCount">0</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Панель управления -->
+        <div class="controls-panel">
+            <div class="control-group">
+                <h4>КРАСНЫЙ ИГРОК</h4>
+                <p>Движение: <span class="key">W</span> <span class="key">A</span> <span class="key">S</span> <span class="key">D</span></p>
+                <p>Атака: <span class="key">F</span></p>
+                <p class="tesla-mechanic" id="redTeslaMechanic" style="display: none;">
+                    <strong>Тесла:</strong> Нажмите для шарика,<br>Удерживайте для удара током
+                </p>
+            </div>
+            
+            <div class="control-group">
+                <h4>СИНИЙ ИГРОК</h4>
+                <p>Движение: <span class="key">↑</span> <span class="key">←</span> <span class="key">↓</span> <span class="key">→</span></p>
+                <p>Атака: <span class="key">ПРОБЕЛ</span></p>
+                <p class="tesla-mechanic" id="blueTeslaMechanic" style="display: none;">
+                    <strong>Тесла:</strong> Нажмите для шарика,<br>Удерживайте для удара током
+                </p>
+            </div>
+        </div>
+        
+        <!-- Подсказки для механики Теслы -->
+        <div id="teslaHint" class="tesla-hint" style="display: none;">
+            <p><strong>ТЕСЛА:</strong> Выпускайте шарики-проводники (⚡)</p>
+            <p>Удерживайте <kbd>F</kbd>/<kbd>ПРОБЕЛ</kbd> для удара током</p>
+            <p>Шарики передают заряд друг другу и противнику</p>
+            <p>Дальность: 300px от игрока или заряженного шарика</p>
+        </div>
+        
+        <!-- Экран победы -->
+        <div id="winScreen" class="win-screen" style="display: none;">
+            <div class="win-content">
+                <h1 id="winTitle">ПОБЕДА!</h1>
+                <p id="winMessage">Игрок победил!</p>
+                <button id="restartButton">ИГРАТЬ СНОВА</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
